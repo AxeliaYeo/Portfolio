@@ -20,6 +20,10 @@
     --mint:#46d99c;     /* Cybersecurity */
     --coral:#ff6f5e;    /* Leadership */
     --gold:#ffb648;     /* Dance */
+
+    --layout-max:min(1440px, 96vw);
+    --layout-pad:clamp(24px, 4vw, 64px);
+    --prose-wide:min(960px, 100%);
   }
 
   *{box-sizing:border-box;}
@@ -49,9 +53,9 @@
   }
 
   .wrap{
-    max-width:920px;
+    max-width:var(--layout-max);
     margin:0 auto;
-    padding:0 28px;
+    padding:0 var(--layout-pad);
   }
 
   /* ---------- NAV ---------- */
@@ -64,9 +68,9 @@
     border-bottom:1px solid var(--line);
   }
   .nav-inner{
-    max-width:920px;
+    max-width:var(--layout-max);
     margin:0 auto;
-    padding:14px 28px;
+    padding:14px var(--layout-pad);
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -102,7 +106,6 @@
     padding:96px 0 72px;
     border-bottom:1px solid var(--line);
     position:relative;
-    overflow:hidden;
   }
   .eyebrow{
     font-family:'JetBrains Mono', monospace;
@@ -112,7 +115,7 @@
     align-items:flex-start;
     gap:10px;
     margin-bottom:28px;
-    max-width:560px;
+    max-width:var(--prose-wide);
     flex-wrap:wrap;
   }
   .eyebrow .dot-live{margin-top:5px;}
@@ -128,9 +131,105 @@
     100%{box-shadow:0 0 0 0 rgba(70,217,156,0);}
   }
   .hero h1{
-    font-size:clamp(38px, 6vw, 64px);
-    line-height:1.05;
-    max-width:780px;
+    font-size:clamp(28px, 4vw, 44px);
+    line-height:1.18;
+    max-width:100%;
+  }
+  .hero-headline{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(300px, 560px);
+    gap:clamp(20px, 3vw, 40px);
+    align-items:center;
+  }
+  .hero-slideshow{
+    justify-self:end;
+    width:100%;
+    max-width:560px;
+    position:relative;
+  }
+  .hero-slideshow-inner{
+    position:relative;
+  }
+  .hero-slideshow-controls{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    aspect-ratio:4/3;
+    pointer-events:none;
+    z-index:2;
+  }
+  .hero-slide-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    pointer-events:auto;
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:6px;
+    background:transparent;
+    color:var(--paper);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    filter:drop-shadow(0 1px 4px rgba(0,0,0,0.85));
+    transition:opacity 0.2s ease, background 0.2s ease;
+  }
+  .hero-slide-btn:hover{
+    background:rgba(0,0,0,0.22);
+  }
+  .hero-slide-btn svg{
+    width:22px;
+    height:22px;
+    stroke-width:2.5;
+  }
+  .hero-slide-prev{left:8px;}
+  .hero-slide-next{right:8px;}
+  .hero-slide{
+    display:none;
+  }
+  .hero-slide.active{
+    display:block;
+  }
+  .hero-slide-frame{
+    position:relative;
+    aspect-ratio:4/3;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-bottom:none;
+    border-radius:14px 14px 0 0;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-slide-frame img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+  }
+  .hero-slide-cap{
+    padding:10px 12px;
+    font-size:12px;
+    color:var(--muted);
+    font-family:'JetBrains Mono', monospace;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:0 0 14px 14px;
+  }
+  @media (max-width:820px){
+    .hero-headline{
+      grid-template-columns:1fr;
+    }
+    .hero-slideshow{
+      justify-self:start;
+      max-width:min(560px, 100%);
+    }
   }
   .hero h1 em{
     font-style:italic;
@@ -139,7 +238,7 @@
   }
   .hero p.lede{
     margin-top:24px;
-    max-width:560px;
+    max-width:var(--prose-wide);
     color:var(--muted);
     font-size:17px;
   }
@@ -244,12 +343,12 @@
   }
   .section-intro{
     color:var(--muted);
-    max-width:620px;
+    max-width:var(--prose-wide);
     margin:-30px 0 32px;
     font-size:15px;
   }
   .section-summary{
-    max-width:680px;
+    max-width:var(--prose-wide);
     margin:0 0 48px;
     padding-left:18px;
     border-left:2px solid var(--line);
@@ -281,6 +380,9 @@
     grid-template-columns:repeat(3, 1fr);
     gap:14px;
   }
+  @media (min-width:1100px){
+    .cert-grid{grid-template-columns:repeat(6, 1fr);}
+  }
   @media (max-width:720px){ .cert-grid{grid-template-columns:repeat(2, 1fr);} }
   @media (max-width:460px){ .cert-grid{grid-template-columns:1fr;} }
   .cert-card{
@@ -309,11 +411,11 @@
   /* candid photo strip - dance / leadership */
   .photo-strip{
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
     gap:16px;
   }
   .photo-strip.single{
-    grid-template-columns:minmax(220px, 420px);
+    grid-template-columns:repeat(auto-fit, minmax(280px, 560px));
   }
   .photo-card{
     position:relative;
@@ -445,7 +547,7 @@
     color:var(--paper);
     opacity:0.88;
     font-size:15px;
-    max-width:580px;
+    max-width:min(820px, 100%);
   }
   .entry-desc + .entry-desc{margin-top:10px;}
 
@@ -477,6 +579,12 @@
     display:grid;
     grid-template-columns:repeat(2, 1fr);
     gap:14px;
+  }
+  @media (min-width:900px){
+    .wall{grid-template-columns:repeat(3, 1fr);}
+  }
+  @media (min-width:1200px){
+    .wall{grid-template-columns:repeat(4, 1fr);}
   }
   @media (max-width:640px){ .wall{grid-template-columns:1fr;} }
   .card{
@@ -524,6 +632,9 @@
     grid-template-columns:repeat(2,1fr);
     gap:32px;
   }
+  @media (min-width:900px){
+    #skills .skill-grid{grid-template-columns:repeat(4, 1fr);}
+  }
   @media (max-width:640px){ #skills .skill-grid{grid-template-columns:1fr;} }
   .skill-group h3{
     font-size:14px;
@@ -553,8 +664,8 @@
   footer{
     padding:80px 0 60px;
   }
-  footer h2{font-size:clamp(24px,4vw,32px); max-width:520px;}
-  footer p{color:var(--muted); margin-top:16px; max-width:480px; font-size:15px;}
+  footer h2{font-size:clamp(24px,4vw,32px); max-width:var(--prose-wide);}
+  footer p{color:var(--muted); margin-top:16px; max-width:var(--prose-wide); font-size:15px;}
 
   .contact-groups{
     display:grid;
@@ -642,7 +753,51 @@
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow"><span class="dot-live"></span> Currently: Sec 4 student at School of Science and Technology, Singapore, and Chief Marketing Officer of KLAAG</div>
-    <h1><em>Passionate learner</em>, app developer,<br>peer support leader, dance enthusiast.</h1>
+    <div class="hero-headline">
+      <h1><em>Passionate learner</em>, app developer, peer support leader, dance enthusiast.</h1>
+      <div class="hero-slideshow" id="hero-slideshow" aria-live="polite">
+        <div class="hero-slideshow-inner">
+          <figure class="hero-slide active">
+            <div class="hero-slide-frame">
+              <img src="assets/hero-projectsf.png" alt="Axelia at the Golden Gate Bridge during ProjectSF 2025" loading="eager">
+            </div>
+            <figcaption class="hero-slide-cap">ProjectSF 2025</figcaption>
+          </figure>
+          <figure class="hero-slide">
+            <div class="hero-slide-frame">
+              <img src="assets/hero-ironclad.png" alt="Axelia with the Ironclad team in San Francisco" loading="lazy">
+            </div>
+            <figcaption class="hero-slide-cap">Ironclad (SF) 2025</figcaption>
+          </figure>
+          <figure class="hero-slide">
+            <div class="hero-slide-frame">
+              <img src="assets/hero-naisc.png" alt="Axelia with teammates at NAISC 2026" loading="lazy">
+            </div>
+            <figcaption class="hero-slide-cap">NAISC 2026</figcaption>
+          </figure>
+          <figure class="hero-slide">
+            <div class="hero-slide-frame">
+              <img src="assets/hero-orientation.png" alt="Axelia with a fellow student leader at Orientation 2026" loading="lazy">
+            </div>
+            <figcaption class="hero-slide-cap">Orientation 2026</figcaption>
+          </figure>
+          <figure class="hero-slide">
+            <div class="hero-slide-frame">
+              <img src="assets/hero-ndp.png" alt="Axelia with friends at NDP 2025" loading="lazy">
+            </div>
+            <figcaption class="hero-slide-cap">NDP 2025</figcaption>
+          </figure>
+        </div>
+        <div class="hero-slideshow-controls">
+          <button type="button" class="hero-slide-btn hero-slide-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="hero-slide-btn hero-slide-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
     <p class="lede">Four years, four threads — learning how technology works, building apps people use, leading on the Peer Support Board, and dancing on stage. Each section below traces one identity from the title and how it grew, year by year.</p>
     <div class="boot mono" id="boot"></div>
     <div class="badge-row">
@@ -1320,6 +1475,56 @@
       }
     }
     typeLine();
+  })();
+
+  // Hero photo slideshow
+  (function(){
+    var root = document.getElementById('hero-slideshow');
+    if(!root) return;
+    var slides = root.querySelectorAll('.hero-slide');
+    var prevBtn = root.querySelector('.hero-slide-prev');
+    var nextBtn = root.querySelector('.hero-slide-next');
+    if(slides.length < 2) return;
+    var index = 0;
+    var timer = null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function show(i){
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function(slide, n){
+        slide.classList.toggle('active', n === index);
+      });
+    }
+
+    function next(){
+      show(index + 1);
+    }
+
+    function prev(){
+      show(index - 1);
+    }
+
+    function startAuto(){
+      if(reduced) return;
+      clearInterval(timer);
+      timer = setInterval(next, 4000);
+    }
+
+    show(0);
+    startAuto();
+
+    if(prevBtn){
+      prevBtn.addEventListener('click', function(){
+        prev();
+        startAuto();
+      });
+    }
+    if(nextBtn){
+      nextBtn.addEventListener('click', function(){
+        next();
+        startAuto();
+      });
+    }
   })();
 
   // Reveal timeline entries & cards on scroll (repeats every time they enter view)
